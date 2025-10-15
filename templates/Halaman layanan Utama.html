@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Analisis Prediksi Lead Time</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: linear-gradient(to right, #00bcd4, #3e6ff5); /* Gradasi biru ke putih */
+            color: #000; /* Warna teks hitam */
+        }
+
+        .container {
+            background: linear-gradient(to left, #87ceeb, #00bcd4); /* Gradasi tosca ke biru */
+            border-radius: 10px;
+            padding: 20px;
+            color: white;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center; /* Posisikan konten secara vertikal tengah */
+            flex-direction: column; /* Ubah arah tata letak menjadi kolom */
+            position: relative; /* Menetapkan posisi relatif */
+        }
+
+        .logo {
+            margin-bottom: 40px; /* Jarak antara logo dan teks */
+            max-height: 200px; /* Atur tinggi maksimum logo */
+        }
+
+        .card {
+            background-color: #D9F7E4; /* Warna latar belakang */
+            color: #000; /* Warna teks hitam */
+            margin-bottom: 20px; /* Jarak antara kartu-kartu */
+            width: 100%; /* Kartu mengambil lebar maksimum */
+        }
+
+        .btn-primary {
+            background-color: #ff7e5f; /* Warna tosca untuk tombol */
+            border-color: #ff7e5f;
+        }
+
+        .btn-primary:hover {
+            background-color: #dc5d3c; /* Warna tosca yang lebih gelap saat hover */
+            border-color: #dc5d3c;
+        }
+
+        .btn-transparent {
+            background: linear-gradient(to right, #00bcd4, #3e6ff5);
+            color: white;
+            border: none;
+        }
+
+        .result-images {
+            margin-top: 20px;
+            display: flex;
+            justify-content: space-around;
+            width: 100%;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container mt-5">
+        <a href="{{ url_for('index') }}" class="btn btn-transparent"
+            style="position: absolute; top: 10px; left: 10px;">Kembali ke Beranda</a>
+        <img src="{{ url_for('static', filename='logo lead time.png') }}" alt="Logo" class="logo">
+        <h1>ANALISIS PREDIKSI LEAD TIME</h1>
+
+        <!-- Layanan Analisis Prediksi Lead Time -->
+        <div class="card mt-4">
+            <div class="card-body">
+                <h2 class="card-title">Ayo Lakukan Prediksi Sekarang</h2>
+                <p class="card-text">Analisis lead time membantu Anda memahami waktu yang dibutuhkan untuk proses
+                    waktu tunggu yang digunakan dalam proses produksi. Anda diharuskan menginput data csv hasil produksi atau penjualan mereka dibawah ini
+                agar nanti sistem kami mulai memprediksi visualisasi perbandingan Lead time aktual dan Lead time Prediksi</p>
+                <button class="btn btn-primary" onclick="mulaiPrediksi()">Mulai Prediksi Sekarang</button>
+            </div>
+        </div>
+
+        <!-- Form Analisis Prediksi Lead Time -->
+        <div id="formPrediksi" class="card" style="display: none;">
+            <div class="card-body">
+                <h2 class="card-title">Analisis Prediksi Lead Time</h2>
+                <form method="post" enctype="multipart/form-data" action="{{ url_for('predict') }}">
+                    <div class="mb-3">
+                        <label for="fileInput" class="form-label">Upload Dataset Penjualan (CSV)</label>
+                        <input type="file" class="form-control" id="fileInput" name="fileInput" accept=".csv" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary" onclick="uploadData()">PREDIKSI</button>
+                </form>
+                <div id="uploadStatus" style="margin-top: 10px;"></div> <!-- Tampilkan status upload di sini -->
+            </div>
+        </div>
+
+        <!-- Display scatter plot and highlighted line plot images -->
+        <div class="result-images" style="display: none;">
+            <img id="scatterPlot" alt="Scatter Plot" width="400">
+            <img id="highlightedLinePlot" alt="Highlighted Line Plot" width="400">
+        </div>
+    </div>
+
+    <!-- Bootstrap JS, Popper.js, and jQuery -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        function mulaiPrediksi() {
+            document.getElementById('formPrediksi').style.display = 'block';
+        }
+
+        function uploadData() {
+            // Logika untuk mengupload data
+            alert('Data berhasil diupload!');
+
+            // Simulasi hasil prediksi dan menampilkan grafik
+            document.getElementById('scatterPlot').src = "{{ url_for('static', filename='scatter_plot.png') }}";
+            document.getElementById('highlightedLinePlot').src = "{{ url_for('static', filename='highlighted_line_plot.png') }}";
+            document.querySelector('.result-images').style.display = 'flex';
+        }
+    </script>
+</body>
+
+</html>
